@@ -4,8 +4,160 @@
 <head>
   <meta charset="UTF-8">
   <title>Dots and Boxes!</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background-color: #050505;
+      color: #ffffff;
+      font-family: Arial, sans-serif;
+      user-select: none;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin: 0 0 10px 0;
+    }
+
+    #status {
+      font-size: 1.4rem;
+      font-weight: bold;
+      margin-bottom: 14px;
+    }
+
+    #scoreboard {
+      display: flex;
+      gap: 32px;
+      font-size: 1.2rem;
+      font-weight: bold;
+      margin-bottom: 22px;
+    }
+
+    .p1-score {
+      color: #ef4444;
+    }
+
+    .p2-score {
+      color: #6649f5;
+    }
+
+    #board-wrapper {
+      background-color: #111827;
+      padding: 28px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+      border: 2px solid #1e40af;
+    }
+
+    .board-row {
+      display: flex;
+      align-items: center;
+    }
+
+    .dot {
+      width: 16px;
+      height: 16px;
+      background-color: #ffffff;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .h-edge {
+      width: 68px;
+      height: 14px;
+      margin: 0 4px;
+      border-radius: 7px;
+      background-color: #262b38;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .h-edge:hover:not(.taken) {
+      background-color: #93c5fd;
+    }
+
+    .v-edge {
+      width: 14px;
+      height: 68px;
+      margin: 4px 0;
+      border-radius: 7px;
+      background-color: #262b38;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .v-edge:hover:not(.taken) {
+      background-color: #93c5fd;
+    }
+
+    .taken {
+      cursor: default;
+    }
+
+    .h-edge.p1, .v-edge.p1 {
+      background-color: #ef4444;
+    }
+
+    .h-edge.p2, .v-edge.p2 {
+      background-color: #6649f5;
+    }
+
+    .box {
+      width: 68px;
+      height: 68px;
+      margin: 0 4px;
+      border-radius: 8px;
+      background-color: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      transition: background-color 0.2s ease;
+    }
+
+    .box.p1 {
+      background-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .box.p2 {
+      background-color: rgba(102, 73, 245, 0.35);
+      color: #c4b5fd;
+    }
+
+    #reset-btn {
+      margin-top: 24px;
+      padding: 12px 28px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      background-color: #2563eb;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    #reset-btn:hover {
+      background-color: #1d4ed8;
+    }
+  </style>
 </head>
 <body>
+  <h1>Dots and Boxes!</h1>
+  <div id="status">Player 1 (Red) - Click a line</div>
+  <div id="scoreboard">
+    <div class="p1-score">Player 1: <span id="p1-score">0</span></div>
+    <div class="p2-score">Player 2: <span id="p2-score">0</span></div>
+  </div>
+  <div id="board-wrapper">
+    <div id="board"></div>
+  </div>
+  <button id="reset-btn" onclick="initGame()">Play Again</button>
 
 </body>
 </html>
