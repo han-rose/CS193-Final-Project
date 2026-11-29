@@ -37,10 +37,50 @@
       border-radius: 16px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
     }
+
+    .cell {
+      width: 80px;
+      height: 80px;
+      background-color: #050505;
+      border-radius: 50%;
+      curser: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .cell:hover {
+      outline: 3px solid #93c5fd;
+    }
+
+    .cell.player1 {
+      background-color: #ef4444;
+    }
+
+    .cell.player2 {
+      background-color: #6649f5;
+    }
+
+    #reset-btn {
+      margin-top: 24px;
+      padding: 12px 28px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      background-color: #2563eb;
+      color: white;
+      cursor: pointer;
+    }
+
+    #reset-btn:hover {
+      background-color: #1d4ed8;
+    }
       
   </style>
 </head>
 <body>
+  <h1>Connect Four!!</h1>
+  <div id="status test">Player 1 (RED) - Please choose a column</div>
+  <div id="board test"></div>
 
 </body>
 </html>
