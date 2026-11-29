@@ -5,6 +5,10 @@
   <meta charset="UTF-8">
   <title>Dots and Boxes!</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
+    
     body {
       margin: 0;
       min-height: 100vh;
@@ -12,29 +16,46 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background-color: #050505;
-      color: #ffffff;
+      background-color: #c3eaeb;
+      color: #1f3a3d;
       font-family: Arial, sans-serif;
+      padding: 24px;
       user-select: none;
     }
 
     h1 {
       font-size: 2.5rem;
-      margin: 0 0 10px 0;
+      margin: 0 0 10px;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
     }
 
     #status {
-      font-size: 1.4rem;
+      font-size: 1.25rem;
       font-weight: bold;
       margin-bottom: 14px;
+      background-color: rgba(255, 255, 255, 0.82);
+      padding: 8px 20px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+      text-align: center;
     }
 
     #scoreboard {
       display: flex;
-      gap: 32px;
-      font-size: 1.2rem;
+      gap: 14px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .score-pill {
+      background-color: rgba(255, 255, 255, 0.82);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 1.05rem;
       font-weight: bold;
-      margin-bottom: 22px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
     }
 
     .p1-score {
@@ -46,11 +67,10 @@
     }
 
     #board-wrapper {
-      background-color: #111827;
-      padding: 28px;
-      border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
-      border: 2px solid #1e40af;
+      background-color: #8fc9cc;
+      padding: 24px;
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
     }
 
     .board-row {
@@ -64,86 +84,105 @@
       background-color: #ffffff;
       border-radius: 50%;
       flex-shrink: 0;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.12);
     }
 
     .h-edge {
-      width: 68px;
+      width: 64px;
       height: 14px;
       margin: 0 4px;
-      border-radius: 7px;
-      background-color: #262b38;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.65);;
       cursor: pointer;
-      transition: background-color 0.15s ease;
+      transition: transform 0.15s ease, background-color 0.15s ease;
     }
 
     .h-edge:hover:not(.taken) {
       background-color: #93c5fd;
+      transform: scaleY(1.2);
     }
 
     .v-edge {
       width: 14px;
-      height: 68px;
+      height: 64px;
       margin: 4px 0;
-      border-radius: 7px;
-      background-color: #262b38;
+      border-radius: 999px;
+      background-color: rgba(255, 255, 255, 0.65);
       cursor: pointer;
-      transition: background-color 0.15s ease;
+      transition: transform 0.15s ease, background-color 0.15s ease;
     }
 
     .v-edge:hover:not(.taken) {
-      background-color: #93c5fd;
+      background-color: #ffffff;
+      transform: scaleX(1.2);
     }
 
     .taken {
       cursor: default;
     }
 
-    .h-edge.p1, .v-edge.p1 {
+    .h-edge.p1, 
+    .v-edge.p1 {
       background-color: #ef4444;
     }
 
-    .h-edge.p2, .v-edge.p2 {
+    .h-edge.p2, 
+    .v-edge.p2 {
       background-color: #6649f5;
     }
 
     .box {
-      width: 68px;
-      height: 68px;
+      width: 64px;
+      height: 64px;
       margin: 0 4px;
-      border-radius: 8px;
-      background-color: transparent;
+      border-radius: 10px;
+      background-color: rgba(255, 255, 255, 0.25);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.5rem;
+      font-size: 1.3rem;
       font-weight: bold;
       transition: background-color 0.2s ease;
     }
 
     .box.p1 {
       background-color: rgba(239, 68, 68, 0.35);
-      color: #fca5a5;
+      color: #991b1b;
     }
 
     .box.p2 {
       background-color: rgba(102, 73, 245, 0.35);
-      color: #c4b5fd;
+      color: #3730a3;
     }
 
-    #reset-btn {
-      margin-top: 24px;
-      padding: 12px 28px;
-      font-size: 1.1rem;
+    .controls {
+      margin-top: 22px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    #reset-btn,
+    .back-link {
+      padding: 11px 22px;
+      font-size: 1.05rem;
       font-weight: bold;
       border: none;
-      border-radius: 8px;
-      background-color: #2563eb;
-      color: #ffffff;
+      border-radius: 10px;
+      background-color: #ffffff;
+      color: #1f3a3d;
+      text-decoration: none;
       cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.15s ease, background-color 0.15s ease;
     }
 
-    #reset-btn:hover {
+    #reset-btn:hover,
+    .back-link:hover {
       background-color: #1d4ed8;
+      transform: translateY(-2px);
     }
   </style>
 </head>
@@ -158,6 +197,165 @@
     <div id="board"></div>
   </div>
   <button id="reset-btn" onclick="initGame()">Play Again</button>
+<script>
+    const ROWS = 4; 
+    const COLS = 4; 
+  
+    let hLines = [];
+    let vLines = [];
+    let boxes = [];
 
+    let currentPlayer = 1;
+    let scores = { 1: 0, 2: 0 };
+    let gameOver = false;
+
+    const boardElement = document.getElementById("board");
+    const statusElement = document.getElementById("status");
+    const p1ScoreElement = document.getElementById("p1-score");
+    const p2ScoreElement = document.getElementById("p2-score");
+
+    function initGame() {
+      hLines = Array.from({ length: ROWS + 1 }, () => Array(COLS).fill(0));
+      vLines = Array.from({ length: ROWS }, () => Array(COLS + 1).fill(0));
+      boxes = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
+
+      currentPlayer = 1;
+      scores = { 1: 0, 2: 0 };
+      gameOver = false;
+
+      updateHUD("Player 1 (Red) - Click a line");
+      renderBoard();
+    }
+
+    function updateHUD(message) {
+      statusElement.textContent = message;
+      p1ScoreElement.textContent = scores[1];
+      p2ScoreElement.textContent = scores[2];
+    }
+
+    function renderBoard() {
+      boardElement.innerHTML = "";
+
+      for (let r = 0; r <= ROWS; r++) {
+        const dotRow = document.createElement("div");
+        dotRow.classList.add("board-row");
+
+        for (let c = 0; c <= COLS; c++) {
+          const dot = document.createElement("div");
+          dot.classList.add("dot");
+          dotRow.appendChild(dot);
+
+          if (c < COLS) {
+            const hEdge = document.createElement("div");
+            hEdge.classList.add("h-edge");
+            if (hLines[r][c] !== 0) {
+              hEdge.classList.add("taken", hLines[r][c] === 1 ? "p1" : "p2");
+            }
+            hEdge.addEventListener("click", () => handleHorizontalClick(r, c));
+            dotRow.appendChild(hEdge);
+          }
+        }
+        boardElement.appendChild(dotRow);
+
+        if (r < ROWS) {
+          const boxRow = document.createElement("div");
+          boxRow.classList.add("board-row");
+
+          for (let c = 0; c <= COLS; c++) {
+            const vEdge = document.createElement("div");
+            vEdge.classList.add("v-edge");
+            if (vLines[r][c] !== 0) {
+              vEdge.classList.add("taken", vLines[r][c] === 1 ? "p1" : "p2");
+            }
+            vEdge.addEventListener("click", () => handleVerticalClick(r, c));
+            boxRow.appendChild(vEdge);
+
+            if (c < COLS) {
+              const box = document.createElement("div");
+              box.classList.add("box");
+              if (boxes[r][c] === 1) {
+                box.classList.add("p1");
+                box.textContent = "P1";
+              } else if (boxes[r][c] === 2) {
+                box.classList.add("p2");
+                box.textContent = "P2";
+              }
+              boxRow.appendChild(box);
+            }
+          }
+          boardElement.appendChild(boxRow);
+        }
+      }
+    }
+
+    function handleHorizontalClick(r, c) {
+      if (gameOver || hLines[r][c] !== 0) return;
+
+      hLines[r][c] = currentPlayer;
+      afterMove();
+    }
+
+    function handleVerticalClick(r, c) {
+      if (gameOver || vLines[r][c] !== 0) return;
+
+      vLines[r][c] = currentPlayer;
+      afterMove();
+    }
+
+    function isBoxComplete(r, c) {
+      return (
+        hLines[r][c] !== 0 &&
+        hLines[r + 1][c] !== 0 &&
+        vLines[r][c] !== 0 &&
+        vLines[r][c + 1] !== 0
+      );
+    }
+
+    function afterMove() {
+      let newlyCompleted = 0;
+
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          if (boxes[r][c] === 0 && isBoxComplete(r, c)) {
+            boxes[r][c] = currentPlayer;
+            scores[currentPlayer]++;
+            newlyCompleted++;
+          }
+        }
+      }
+
+      renderBoard();
+
+      const totalBoxes = ROWS * COLS;
+      if (scores[1] + scores[2] === totalBoxes) {
+        gameOver = true;
+        if (scores[1] > scores[2]) {
+          updateHUD(`Player 1 (Red) Wins! (${scores[1]} - ${scores[2]})`);
+        } else if (scores[2] > scores[1]) {
+          updateHUD(`Player 2 Wins! (${scores[2]} - ${scores[1]})`);
+        } else {
+          updateHUD(`Game Ends in a Draw! (${scores[1]} - ${scores[2]})`);
+        }
+        return;
+      }
+
+      if (newlyCompleted > 0) {
+        updateHUD(
+          currentPlayer === 1
+            ? "Player 1 (Red) completed a box — go again!"
+            : "Player 2 completed a box — go again!"
+        );
+      } else {
+        currentPlayer = currentPlayer === 1 ? 2 : 1;
+        updateHUD(
+          currentPlayer === 1
+            ? "Player 1 (Red) - Click a line"
+            : "Player 2 - Click a line"
+        );
+      }
+    }
+
+    initGame();
+  </script>
 </body>
 </html>
