@@ -76,9 +76,9 @@
       gap: 12px;
       align-items: center;
       justify-content: center;
-      flex-wrap: warp;
+      flex-wrap: wrap;
     }
-
+    
     #reset-btn,
     .back-link{
       padding: 11px 22px;
@@ -105,7 +105,10 @@
   <h1>Connect Four!!</h1>
   <div id="status">Player 1 (RED) - Please choose a column</div>
   <div id="board"></div>
-  <button id="reset-btn" onclick="resetGame()">Play Again</button>
+  <div class="controls">
+    <button id="reset-btn" onclick="resetGame()">Play Again</button>
+    <a class="back-link" href="index.html">Back to Games</a>
+  </div>
 
   <script>
     let isPlayerOne = true;
