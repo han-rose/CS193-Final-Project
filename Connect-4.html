@@ -107,6 +107,7 @@
       gap: 8px;
       justify-content: center;
       margin-bottom: 12px;
+      flex-wrap: wrap;
     }
 
     .player-names input {
@@ -227,4 +228,68 @@
       }
 
       if (full) {
-        statusElement.textContent = "
+        statusElement.textContent = "Game Ends in a Draw!";
+        gameOver = true;
+        return;
+      }
+
+      isPlayerOne = !isPlayerOne;
+      updateStatus();
+    }
+
+    function checkWin(sym) {
+      for (let r = 0; r < 6; r++) {
+        for (let c = 0; c < 4; c++) {
+          if (board[r][c] === sym &&
+              board[r][c + 1] === sym &&
+              board[r][c + 2] === sym &&
+              board[r][c + 3] === sym) {
+            return true;
+          }
+        }
+      }
+
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 7; c++) {
+          if (board[r][c] === sym &&
+              board[r + 1][c] === sym &&
+              board[r + 2][c] === sym &&
+              board[r + 3][c] === sym) {
+            return true;
+          }
+        }
+      }
+
+      for (let r = 0; r < 3; r++) {
+        for (let c = 0; c < 4; c++) {
+          if (board[r][c] === sym &&
+              board[r + 1][c + 1] === sym &&
+              board[r + 2][c + 2] === sym &&
+              board[r + 3][c + 3] === sym) {
+            return true;
+          }
+        }
+      }
+
+      for (let r = 3; r < 6; r++) {
+        for (let c = 0; c < 4; c++) {
+          if (board[r][c] === sym &&
+              board[r - 1][c + 1] === sym &&
+              board[r - 2][c + 2] === sym &&
+              board[r - 3][c + 3] === sym) {
+            return true;
+          }
+        }
+      }
+
+      return false;
+    }
+
+    function resetGame() {
+      initBoard();
+    }
+
+    initBoard();
+  </script>
+</body>
+</html>
