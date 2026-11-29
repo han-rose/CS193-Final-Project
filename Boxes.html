@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +7,7 @@
     * {
       box-sizing: border-box;
     }
-    
+
     body {
       margin: 0;
       min-height: 100vh;
@@ -28,6 +27,21 @@
       margin: 0 0 10px;
       color: #ffffff;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
+    }
+
+    .player-names {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .player-names input {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
     }
 
     #status {
@@ -92,7 +106,7 @@
       height: 14px;
       margin: 0 4px;
       border-radius: 999px;
-      background-color: rgba(255, 255, 255, 0.65);;
+      background-color: rgba(255, 255, 255, 0.65);
       cursor: pointer;
       transition: transform 0.15s ease, background-color 0.15s ease;
     }
@@ -121,12 +135,12 @@
       cursor: default;
     }
 
-    .h-edge.p1, 
+    .h-edge.p1,
     .v-edge.p1 {
       background-color: #ef4444;
     }
 
-    .h-edge.p2, 
+    .h-edge.p2,
     .v-edge.p2 {
       background-color: #6649f5;
     }
@@ -140,9 +154,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.3rem;
+      font-size: 1.15rem;
       font-weight: bold;
       transition: background-color 0.2s ease;
+      text-align: center;
+      padding: 2px;
+      overflow: hidden;
     }
 
     .box.p1 {
@@ -181,60 +198,95 @@
 
     #reset-btn:hover,
     .back-link:hover {
-      background-color: #1d4ed8;
+      background-color: #f2fbfb;
       transform: translateY(-2px);
     }
   </style>
 </head>
 <body>
   <h1>Dots and Boxes!</h1>
-  <div id="status">Player 1 (Red) - Click a line</div>
-  
-  <div id="scoreboard">
-    <div class="p1-score">Player 1: <span id="p1-score">0</span></div>
-    <div class="p2-score">Player 2: <span id="p2-score">0</span></div>
+
+  <div class="player-names">
+    <input type="text" id="p1-name" placeholder="Player 1 Name" maxlength="15" />
+    <input type="text" id="p2-name" placeholder="Player 2 Name" maxlength="15" />
+    <button type="button" onclick="updateNames()">Set Names</button>
   </div>
-  
+
+  <div id="status">Player 1 (Red) - Click a line</div>
+
+  <div id="scoreboard">
+    <div class="score-pill p1-score"><span id="p1-label">Player 1</span>: <span id="p1-score">0</span></div>
+    <div class="score-pill p2-score"><span id="p2-label">Player 2</span>: <span id="p2-score">0</span></div>
+  </div>
+
   <div id="board-wrapper">
     <div id="board"></div>
   </div>
-  
+
   <div class="controls">
     <button class="action-btn" id="reset-btn" type="button">Restart Game</button>
     <a class="back-link" href="index.html">Back to Games</a>
   </div>
-  
-<script>
-    const ROWS = 4; 
-    const COLS = 4; 
-  
+
+  <script>
+    const ROWS = 4;
+    const COLS = 4;
     let hLines = [];
     let vLines = [];
     let boxes = [];
-
     let currentPlayer = 1;
     let scores = { 1: 0, 2: 0 };
     let gameOver = false;
+    let currentMessage = "Player 1 (Red) - Click a line";
+
+    let player1Name = "Player 1";
+    let player2Name = "Player 2";
 
     const boardElement = document.getElementById("board");
     const statusElement = document.getElementById("status");
     const p1ScoreElement = document.getElementById("p1-score");
     const p2ScoreElement = document.getElementById("p2-score");
+    const p1LabelElement = document.getElementById("p1-label");
+    const p2LabelElement = document.getElementById("p2-label");
+    const resetBtn = document.getElementById("reset-btn");
+
+    function getPlayerLabel(playerNum) {
+      return playerNum === 1 ? `${player1Name} (Red)` : `${player2Name} (Blue)`;
+    }
+
+    function updateNames() {
+      const p1Input = document.getElementById("p1-name").value.trim();
+      const p2Input = document.getElementById("p2-name").value.trim();
+
+      player1Name = p1Input || "Player 1";
+      player2Name = p2Input || "Player 2";
+
+      p1LabelElement.textContent = player1Name;
+      p2LabelElement.textContent = player2Name;
+
+      if (!gameOver) {
+        currentMessage = `${getPlayerLabel(currentPlayer)} - Click a line`;
+      }
+      updateHUD(currentMessage);
+      renderBoard();
+    }
 
     function initGame() {
       hLines = Array.from({ length: ROWS + 1 }, () => Array(COLS).fill(0));
       vLines = Array.from({ length: ROWS }, () => Array(COLS + 1).fill(0));
       boxes = Array.from({ length: ROWS }, () => Array(COLS).fill(0));
-
       currentPlayer = 1;
       scores = { 1: 0, 2: 0 };
       gameOver = false;
-
-      updateHUD("Player 1 (Red) - Click a line");
+      currentMessage = `${getPlayerLabel(1)} - Click a line`;
+      p1LabelElement.textContent = player1Name;
+      p2LabelElement.textContent = player2Name;
+      updateHUD(currentMessage);
       renderBoard();
     }
 
     function updateHUD(message) {
+      currentMessage = message;
       statusElement.textContent = message;
       p1ScoreElement.textContent = scores[1];
       p2ScoreElement.textContent = scores[2];
@@ -242,7 +294,6 @@
 
     function renderBoard() {
       boardElement.innerHTML = "";
-
       for (let r = 0; r <= ROWS; r++) {
         const dotRow = document.createElement("div");
         dotRow.classList.add("board-row");
@@ -262,107 +313,11 @@
             dotRow.appendChild(hEdge);
           }
         }
+
         boardElement.appendChild(dotRow);
 
         if (r < ROWS) {
           const boxRow = document.createElement("div");
           boxRow.classList.add("board-row");
 
-          for (let c = 0; c <= COLS; c++) {
-            const vEdge = document.createElement("div");
-            vEdge.classList.add("v-edge");
-            if (vLines[r][c] !== 0) {
-              vEdge.classList.add("taken", vLines[r][c] === 1 ? "p1" : "p2");
-            }
-            vEdge.addEventListener("click", () => handleVerticalClick(r, c));
-            boxRow.appendChild(vEdge);
-
-            if (c < COLS) {
-              const box = document.createElement("div");
-              box.classList.add("box");
-              if (boxes[r][c] === 1) {
-                box.classList.add("p1");
-                box.textContent = "P1";
-              } else if (boxes[r][c] === 2) {
-                box.classList.add("p2");
-                box.textContent = "P2";
-              }
-              boxRow.appendChild(box);
-            }
-          }
-          boardElement.appendChild(boxRow);
-        }
-      }
-    }
-
-    function handleHorizontalClick(r, c) {
-      if (gameOver || hLines[r][c] !== 0) return;
-
-      hLines[r][c] = currentPlayer;
-      afterMove();
-    }
-
-    function handleVerticalClick(r, c) {
-      if (gameOver || vLines[r][c] !== 0) return;
-
-      vLines[r][c] = currentPlayer;
-      afterMove();
-    }
-
-    function isBoxComplete(r, c) {
-      return (
-        hLines[r][c] !== 0 &&
-        hLines[r + 1][c] !== 0 &&
-        vLines[r][c] !== 0 &&
-        vLines[r][c + 1] !== 0
-      );
-    }
-
-    function afterMove() {
-      let newlyCompleted = 0;
-
-      for (let r = 0; r < ROWS; r++) {
-        for (let c = 0; c < COLS; c++) {
-          if (boxes[r][c] === 0 && isBoxComplete(r, c)) {
-            boxes[r][c] = currentPlayer;
-            scores[currentPlayer]++;
-            newlyCompleted++;
-          }
-        }
-      }
-
-      renderBoard();
-
-      const totalBoxes = ROWS * COLS;
-      if (scores[1] + scores[2] === totalBoxes) {
-        gameOver = true;
-        if (scores[1] > scores[2]) {
-          updateHUD(`Player 1 (Red) Wins! (${scores[1]} - ${scores[2]})`);
-        } else if (scores[2] > scores[1]) {
-          updateHUD(`Player 2 Wins! (${scores[2]} - ${scores[1]})`);
-        } else {
-          updateHUD(`Game Ends in a Draw! (${scores[1]} - ${scores[2]})`);
-        }
-        return;
-      }
-
-      if (newlyCompleted > 0) {
-        updateHUD(
-          currentPlayer === 1
-            ? "Player 1 (Red) completed a box — go again!"
-            : "Player 2 completed a box — go again!"
-        );
-      } else {
-        currentPlayer = currentPlayer === 1 ? 2 : 1;
-        updateHUD(
-          currentPlayer === 1
-            ? "Player 1 (Red) - Click a line"
-            : "Player 2 - Click a line"
-        );
-      }
-    }
-
-    initGame();
-  </script>
-</body>
-</html>
+          for (
