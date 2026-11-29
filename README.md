@@ -27,26 +27,26 @@ Players start on the main hub `index.html`, choose one of the available games (*
 
 ## Steps to Run
 1. After cloning the repository, click on the settings button in the upper right corner.
-2. 
+
 <img width="939" height="478" alt="Screenshot 2026-11-29 042948" src="https://github.com/user-attachments/assets/af681610-bd4b-4e00-89a7-72fc0b4bb4ef" />
 
-3. Once there, find the **pages** button on the left-hand side under **Code, Planning, and Automation**.
-4. 
+2. Once there, find the **pages** button on the left-hand side under **Code, Planning, and Automation**.
+
 <img width="945" height="485" alt="Screenshot 2026-11-29 043004" src="https://github.com/user-attachments/assets/f14328f6-0715-4146-b37c-30afa821f54e" />
 
-5. Now you want to look under the **Branch** heading and click **None**. A small list should pop up, you want to click **main**.
-6. 
+3. Now you want to look under the **Branch** heading and click **None**. A small list should pop up, you want to click **main**.
+
 <img width="939" height="490" alt="Screenshot 2026-11-29 043025" src="https://github.com/user-attachments/assets/78a95263-9c05-46f3-af62-34e726143aa2" />
 
 Once you click **main**, **/root** will automatically show up for you! All you have to do is click *save* and wait a minute or so.
 
 <img width="944" height="492" alt="Screenshot 2026-11-29 043036" src="https://github.com/user-attachments/assets/a4799c24-ead6-40af-8d6d-ff4d52e29930" />
 
-7. You'll know it's working if a blue box at the top of the screen says *GitHub Pages source saved.* Refresh after waiting and you should see a screen like this:
-8. 
+4. You'll know it's working if a blue box at the top of the screen says *GitHub Pages source saved.* Refresh after waiting and you should see a screen like this:
+
 <img width="944" height="494" alt="Screenshot 2026-11-29 043127" src="https://github.com/user-attachments/assets/864c85af-6200-4acc-84e6-bd1ab2ae5e29" />
 
-9. Now all you have to do is click **Visit Site** and you're all set!
+5. Now all you have to do is click **Visit Site** and you're all set!
 
 <img width="947" height="495" alt="Screenshot 2026-11-29 043143" src="https://github.com/user-attachments/assets/c15de61e-4463-4121-8989-d6b586dce833" />
 
