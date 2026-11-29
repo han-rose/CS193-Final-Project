@@ -19,7 +19,8 @@ I want to create a website that me and my friends can play a couple different ga
 
 ## Setup
 
- Load the website URL
+ Load the website URL! Then you just click on one of the 3 games you want to play. Each game should have it's own reset
+ button on that specific page so you don't have to refresh to play again!
 
 ```bash
 git clone https://github.com/you/your-project
@@ -37,9 +38,9 @@ How to actually run the thing, with examples.
 
 ## Roadmap
 
-- [ ] Create a blank website
-- [ ] Start adding text making different spaces for each game
-- [ ] Create the first game & instructions
-- [ ] Make sure game 1 works
+- [/] Create a blank website
+- [/] Start adding text making different spaces for each game
+- [/] Create the first game & instructions
+- [/] Make sure game 1 works
 - [ ] Repeat process with other games
 - [ ] Ensure that all instructions and inputs work as intended.
