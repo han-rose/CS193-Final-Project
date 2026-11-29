@@ -43,7 +43,7 @@
       height: 80px;
       background-color: #050505;
       border-radius: 50%;
-      curser: pointer;
+      cursor: pointer;
       transition: background-color 0.15s ease;
     }
 
@@ -74,7 +74,6 @@
     #reset-btn:hover {
       background-color: #1d4ed8;
     }
-      
   </style>
 </head>
 <body>
@@ -88,8 +87,8 @@
     let gameOver = false;
     let board = [];
 
-    const boardElement = document.getElementbyId("board");
-    const statusElement = document.getElementbyId("status");
+    const boardElement = document.getElementById("board");
+    const statusElement = document.getElementById("status");
 
     function initBoard() {
       board = [
@@ -143,7 +142,9 @@
       renderBoard();
 
       if (checkWin(currentSymbol)) {
-        statusElement.textContent = isPlayerOne ? "Player 1 (RED) Wins!" : "Player 2 Wins!";
+        statusElement.textContent = isPlayerOne
+          ? "Player 1 (RED) Wins!"
+          : "Player 2 Wins!";
         gameOver = true;
         return;
       }
@@ -222,6 +223,5 @@
 
     initBoard();
   </script>
-
 </body>
 </html>
