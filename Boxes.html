@@ -320,4 +320,92 @@
           const boxRow = document.createElement("div");
           boxRow.classList.add("board-row");
 
-          for (
+          for (let c = 0; c <= COLS; c++) {
+            const vEdge = document.createElement("div");
+            vEdge.classList.add("v-edge");
+            if (vLines[r][c] !== 0) {
+              vEdge.classList.add("taken", vLines[r][c] === 1 ? "p1" : "p2");
+            }
+            vEdge.addEventListener("click", () => handleVerticalClick(r, c));
+            boxRow.appendChild(vEdge);
+
+            if (c < COLS) {
+              const box = document.createElement("div");
+              box.classList.add("box");
+              if (boxes[r][c] === 1) {
+                box.classList.add("p1");
+                box.textContent = player1Name.slice(0, 6);
+              } else if (boxes[r][c] === 2) {
+                box.classList.add("p2");
+                box.textContent = player2Name.slice(0, 6);
+              }
+              boxRow.appendChild(box);
+            }
+          }
+
+          boardElement.appendChild(boxRow);
+        }
+      }
+    }
+
+    function handleHorizontalClick(r, c) {
+      if (gameOver || hLines[r][c] !== 0) return;
+      hLines[r][c] = currentPlayer;
+      afterMove();
+    }
+
+    function handleVerticalClick(r, c) {
+      if (gameOver || vLines[r][c] !== 0) return;
+      vLines[r][c] = currentPlayer;
+      afterMove();
+    }
+
+    function isBoxComplete(r, c) {
+      return (
+        hLines[r][c] !== 0 &&
+        hLines[r + 1][c] !== 0 &&
+        vLines[r][c] !== 0 &&
+        vLines[r][c + 1] !== 0
+      );
+    }
+
+    function afterMove() {
+      let newlyCompleted = 0;
+      for (let r = 0; r < ROWS; r++) {
+        for (let c = 0; c < COLS; c++) {
+          if (boxes[r][c] === 0 && isBoxComplete(r, c)) {
+            boxes[r][c] = currentPlayer;
+            scores[currentPlayer]++;
+            newlyCompleted++;
+          }
+        }
+      }
+
+      renderBoard();
+
+      const totalBoxes = ROWS * COLS;
+      if (scores[1] + scores[2] === totalBoxes) {
+        gameOver = true;
+        if (scores[1] > scores[2]) {
+          updateHUD(`${getPlayerLabel(1)} Wins! (${scores[1]} - ${scores[2]})`);
+        } else if (scores[2] > scores[1]) {
+          updateHUD(`${getPlayerLabel(2)} Wins! (${scores[2]} - ${scores[1]})`);
+        } else {
+          updateHUD(`Game Ends in a Draw! (${scores[1]} - ${scores[2]})`);
+        }
+        return;
+      }
+
+      if (newlyCompleted > 0) {
+        updateHUD(`${getPlayerLabel(currentPlayer)} completed a box — go again!`);
+      } else {
+        currentPlayer = currentPlayer === 1 ? 2 : 1;
+        updateHUD(`${getPlayerLabel(currentPlayer)} - Click a line`);
+      }
+    }
+
+    resetBtn.addEventListener("click", initGame);
+    initGame();
+  </script>
+</body>
+</html>
