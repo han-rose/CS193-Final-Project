@@ -58,9 +58,47 @@
       cursor: pointer;
       transition: transform 0.15s ease, background-color 0.15s ease;
     }
+    
+    .cell:hover:not(:disabled) {
+      background-color: #f2fbfb;
+      transform: scale(1.04);
+    }
+
+    .cell:disabled {
+      cursor: default;
+    }
+
+    .controls {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    button.action-btn,
+    a.back-link {
+      text-decoration: none;
+      background-color: #ffffff;
+      color: #1f3a3d;
+      font-weight: bold;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    button.action-btn:hover,
+    a.back-link:hover {
+      background-color: #f2fbfb;
+      transform: translateY(-2px);
+    }
   </style>
 </head>
 <body>
+  <h1>Tic-Tac-Toe!</h1>
+  <div id="status">Player X's turn!</div>
 
 </body>
 </html>
