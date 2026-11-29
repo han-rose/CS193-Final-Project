@@ -72,4 +72,5 @@ a video will go here trust
 - [x] Build and style Connect 4 (Connect-4.html)
 - [x] Build and finish Boxes (Boxes.html)
 - [ ] Record and link the video walkthrough under Demo
-- [ ] Run a fresh-clone test from the README and verify all links and game states
+- [x] Run a fresh-clone test from the README and verify all links and game states
+- [x] (Schedule) Implement custom player names
