@@ -4,6 +4,10 @@
   <meta charset="UTF-8">
   <title>Connect 4!</title>
   <style>
+    * {
+      box-sizing: border-box;
+    }
+    
     body {
       margin: 0;
       min-height: 100vh;
@@ -11,44 +15,53 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      background-color: #050505;
-      color: #ffffff;
+      background-color: #c3eaeb;
+      color: #1f3a3d;
       font-family: Arial, sans-serif;
+      padding: 24px;
     }
 
     h1 {
       font-size: 2.5rem;
-      margin-bottom: 10px;
+      margin: 0 0 10px;
+      color: #ffffff;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.14);
     }
 
     #status {
-      font-size: 1.5rem;
+      font-size: 1.3rem;
       font-weight: bold;
       margin-bottom: 20px;
+      background-color: rgba(255, 255, 255, 0.78);
+      padding: 8px 18px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
     }
 
     #board {
       display: grid;
-      grid-template-columns: repeat(7, 80px);
-      grid-template-rows: repeat(6, 80px);
-      gap: 12px;
-      background-color: #1e40af;
-      padding: 18px;
-      border-radius: 16px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      grid-template-columns: repeat(7, 72px);
+      grid-template-rows: repeat(6, 72px);
+      gap: 10px;
+      background-color: #8fc9cc;
+      padding: 16px;
+      border-radius: 18px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
     }
 
     .cell {
-      width: 80px;
-      height: 80px;
-      background-color: #050505;
+      width: 72px;
+      height: 72px;
+      background-color: #ffffff;
       border-radius: 50%;
       cursor: pointer;
-      transition: background-color 0.15s ease;
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.08);
+      transition: transform 0.15s ease, background-color 0.15s ease;
     }
 
     .cell:hover {
-      outline: 3px solid #93c5fd;
+      transform: scale(1.05);
+      outline: 3px solid #ffffff;
     }
 
     .cell.player1 {
@@ -58,21 +71,33 @@
     .cell.player2 {
       background-color: #6649f5;
     }
-
-    #reset-btn {
-      margin-top: 24px;
-      padding: 12px 28px;
-      font-size: 1.1rem;
-      font-weight: bold;
-      border: none;
-      border-radius: 8px;
-      background-color: #2563eb;
-      color: white;
-      cursor: pointer;
+    .controls {
+      margin-top: 22px;
+      gap: 12px;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: warp;
     }
 
-    #reset-btn:hover {
-      background-color: #1d4ed8;
+    #reset-btn,
+    .back-link{
+      padding: 11px 22px;
+      font-size: 1.05rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 10px;
+      background-color: #ffffff;
+      color: #1f3a3d;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    #reset-btn:hover,
+    .back-link:hover {
+      background-color: #f2fbfb;
+      transform: translateY(-2px);
     }
   </style>
 </head>
