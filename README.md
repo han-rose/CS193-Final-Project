@@ -1,6 +1,6 @@
-CS193 Final Project
+# CS193 Final Project
 
-This project will be a website full of small games to play online with your friends in person together.
+A browser-based hub of local two-player mini-games (**Tic-Tac-Toe**, **Connect 4**, and **Boxes**) built for playing together in person on a single screen and keyboard.
 
 ## The Problem
 
@@ -10,12 +10,14 @@ I want to create a website that me and my friends can play a couple different ga
 
 <img width="772" height="530" alt="cs193 drawio" src="https://github.com/user-attachments/assets/02920e73-32b4-4f18-8cf2-7d9c04b8c15c" />
 
-Players start on the main hub (`index.html`), choose one of the available games (**Tic-Tac-Toe**, **Connect 4**, or **Boxes**), play rounds with a built-in reset button to start fresh without reloading the page, and use the navigation link to return to the game hub.
+Players start on the main hub `index.html`, choose one of the available games (**Tic-Tac-Toe**, **Connect 4**, or **Boxes**), play rounds with a built-in reset button to start fresh without reloading the page, and use the navigation link to return to the game hub.
 
 ## Tech Stack
 
-- **Language:** JavaScript / HTML / CSS 
-- **External tools:** Github / Github Pages
+- **Language:** JavaScript / HTML / CSS
+- **Libraries** None
+- **External tools:** Git / Github / Github Pages
+- **Data Storage** None
 
 ## Setup & Usage
 
@@ -34,7 +36,7 @@ Players start on the main hub (`index.html`), choose one of the available games 
 4. screenshots will go here for the guide.
 
 
-## Walkthrough
+## Example Input & Output
 1. After loading `index.html`: The page will show a *Welcome!* header. There will be three clickable game links! These links are **tic-tac-toe.html**, **Connect-4.html**, and **Boxes.html**.
 2. For this example, you can click on Tic-Tac-Toe (the first image!). Once in the game, it will prompt *player x* to take their first turn. Click on one of the empty white squares to fill it with an *X*.
 3. Then it prompts *player o* to take their turn. The game will not allow you to override a square someone else has already chosen, so *player o* must pick an open spot.
