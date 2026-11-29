@@ -28,7 +28,21 @@
       color: #ffffff;
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     }
-    
+
+    .player-names {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .player-names input {
+      padding: 6px 10px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+
     #status {
       font-size: 1.3rem;
       font-weight: bold;
@@ -38,7 +52,7 @@
       border-radius: 999px;
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
     }
-    
+
     #board {
       display: grid;
       grid-template-columns: repeat(3, 100px);
@@ -60,7 +74,7 @@
       cursor: pointer;
       transition: transform 0.15s ease, background-color 0.15s ease;
     }
-    
+
     .cell:hover:not(:disabled) {
       background-color: #f2fbfb;
       transform: scale(1.04);
@@ -100,8 +114,16 @@
 </head>
 <body>
   <h1>Tic-Tac-Toe!</h1>
-  <div id="status">Player X's turn!</div>
-<div class="board" id="board">
+
+  <div class="player-names">
+    <input type="text" id="p1-name" placeholder="Player 1 (X) Name" maxlength="15" />
+    <input type="text" id="p2-name" placeholder="Player 2 (O) Name" maxlength="15" />
+    <button type="button" class="action-btn" onclick="updateNames()">Set Names</button>
+  </div>
+
+  <div id="status">Player 1 (X)'s turn!</div>
+
+  <div class="board" id="board">
     <button class="cell" data-index="0" aria-label="Row 1 Column 1"></button>
     <button class="cell" data-index="1" aria-label="Row 1 Column 2"></button>
     <button class="cell" data-index="2" aria-label="Row 1 Column 3"></button>
@@ -122,16 +144,35 @@
     const cells = document.querySelectorAll('.cell');
     const statusText = document.getElementById('status');
     const resetBtn = document.getElementById('reset-btn');
-
     const winCombos = [
-      [0, 1, 2], [3, 4, 5], [6, 7, 8], // rows
-      [0, 3, 6], [1, 4, 7], [2, 5, 8], // columns
-      [0, 4, 8], [2, 4, 6]             // diagonals
+      [0, 1, 2], [3, 4, 5], [6, 7, 8],
+      [0, 3, 6], [1, 4, 7], [2, 5, 8],
+      [0, 4, 8], [2, 4, 6]
     ];
 
     let board = Array(9).fill('');
     let currentPlayer = 'X';
     let gameOver = false;
+    let player1Name = 'Player 1';
+    let player2Name = 'Player 2';
+
+    function getPlayerLabel(symbol) {
+      return symbol === 'X' ? `${player1Name} (X)` : `${player2Name} (O)`;
+    }
+
+    function updateStatus() {
+      if (gameOver) return;
+      statusText.textContent = `${getPlayerLabel(currentPlayer)}'s turn!`;
+    }
+
+    function updateNames() {
+      const p1Input = document.getElementById('p1-name').value.trim();
+      const p2Input = document.getElementById('p2-name').value.trim();
+
+      player1Name = p1Input || 'Player 1';
+      player2Name = p2Input || 'Player 2';
+      updateStatus();
+    }
 
     function checkWinner() {
       for (const [a, b, c] of winCombos) {
@@ -152,7 +193,7 @@
 
       const result = checkWinner();
       if (result === 'X' || result === 'O') {
-        statusText.textContent = `Player ${result} wins!`;
+        statusText.textContent = `${getPlayerLabel(result)} wins!`;
         gameOver = true;
         cells.forEach(cell => (cell.disabled = true));
       } else if (result === 'draw') {
@@ -160,7 +201,7 @@
         gameOver = true;
       } else {
         currentPlayer = currentPlayer === 'X' ? 'O' : 'X';
-        statusText.textContent = `Player ${currentPlayer}'s turn`;
+        updateStatus();
       }
     }
 
@@ -168,15 +209,16 @@
       board = Array(9).fill('');
       currentPlayer = 'X';
       gameOver = false;
-      statusText.textContent = "Player X's turn";
       cells.forEach(cell => {
         cell.textContent = '';
         cell.disabled = false;
       });
+      updateStatus();
     }
 
     cells.forEach(cell => cell.addEventListener('click', handleCellClick));
     resetBtn.addEventListener('click', resetGame);
+    updateStatus();
   </script>
 </body>
 </html>
