@@ -189,14 +189,21 @@
 <body>
   <h1>Dots and Boxes!</h1>
   <div id="status">Player 1 (Red) - Click a line</div>
+  
   <div id="scoreboard">
     <div class="p1-score">Player 1: <span id="p1-score">0</span></div>
     <div class="p2-score">Player 2: <span id="p2-score">0</span></div>
   </div>
+  
   <div id="board-wrapper">
     <div id="board"></div>
   </div>
-  <button id="reset-btn" onclick="initGame()">Play Again</button>
+  
+  <div class="controls">
+    <button class="action-btn" id="reset-btn" type="button">Restart Game</button>
+    <a class="back-link" href="index.html">Back to Games</a>
+  </div>
+  
 <script>
     const ROWS = 4; 
     const COLS = 4; 
