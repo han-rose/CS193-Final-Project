@@ -29,6 +29,7 @@
       text-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
     }
 
+    /* custom player name inputs above status banner*/
     .player-names {
       display: flex;
       gap: 8px;
@@ -43,6 +44,7 @@
       font-size: 14px;
     }
 
+    /* pill banner that shows whose turn it is, who won, or if its a draw*/
     #status {
       font-size: 1.3rem;
       font-weight: bold;
@@ -53,6 +55,7 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
     }
 
+    /* makes a  3x3 grid for the tic-tac-toe squares*/
     #board {
       display: grid;
       grid-template-columns: repeat(3, 100px);
@@ -75,11 +78,13 @@
       transition: transform 0.15s ease, background-color 0.15s ease;
     }
 
+    /* a little 'pop' and tint when hovering over an open square */
     .cell:hover:not(:disabled) {
       background-color: #f2fbfb;
       transform: scale(1.04);
     }
 
+    /* normal arrow cursor once a square is filled or the game ends */
     .cell:disabled {
       cursor: default;
     }
@@ -90,6 +95,7 @@
       align-items: center;
     }
 
+    /* shared button styling for Set Names, Restart Game, and Back to Games */
     button.action-btn,
     a.back-link {
       text-decoration: none;
@@ -141,9 +147,11 @@
   </div>
 
   <script>
-    const cells = document.querySelectorAll('.cell');
-    const statusText = document.getElementById('status');
-    const resetBtn = document.getElementById('reset-btn');
+    // grabbing the main elements we need to update or listen to
+    const cells = document.querySelectorAll('.cell'); // all 9 board squares
+    const statusText = document.getElementById('status'); // turn / win banner
+    const resetBtn = document.getElementById('reset-btn'); // reset button
+    // these are all 8 winning lines on the 3x3 grid (3 row, 3 col, 2 diag)
     const winCombos = [
       [0, 1, 2], [3, 4, 5], [6, 7, 8],
       [0, 3, 6], [1, 4, 7], [2, 5, 8],
@@ -156,6 +164,7 @@
     let player1Name = 'Player 1';
     let player2Name = 'Player 2';
 
+    // pairs each symbol with its custom name
     function getPlayerLabel(symbol) {
       return symbol === 'X' ? `${player1Name} (X)` : `${player2Name} (O)`;
     }
@@ -183,10 +192,12 @@
       return board.includes('') ? null : 'draw';
     }
 
+    // places the current player's mark, checks for a win/draw, and switches turns
     function handleCellClick(e) {
       const index = Number(e.target.dataset.index);
-      if (board[index] || gameOver) return;
+      if (board[index] || gameOver) return; // ignore clicks on taken squares or after game over
 
+      // save move in state and show it on the button
       board[index] = currentPlayer;
       e.target.textContent = currentPlayer;
       e.target.disabled = true;
@@ -216,6 +227,7 @@
       updateStatus();
     }
 
+    // hook up event listeners and show the starting turn message
     cells.forEach(cell => cell.addEventListener('click', handleCellClick));
     resetBtn.addEventListener('click', resetGame);
     updateStatus();
