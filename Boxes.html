@@ -4,6 +4,9 @@
   <meta charset="UTF-8">
   <title>Dots and Boxes!</title>
   <style>
+    /* this tells the browser to apply box-sizing: border-box to every element thats on the page
+       the '*' is the universal selector... it keeps the padding and borders included inside an element's
+       width and height yay*/
     * {
       box-sizing: border-box;
     }
@@ -92,6 +95,7 @@
       align-items: center;
     }
 
+    /* grid dots */
     .dot {
       width: 16px;
       height: 16px;
@@ -116,6 +120,7 @@
       transform: scaleY(1.2);
     }
 
+    /* clickable vertical edge! height matches h-edge (horizontal) so it forms a square */
     .v-edge {
       width: 14px;
       height: 64px;
@@ -127,8 +132,8 @@
     }
 
     .v-edge:hover:not(.taken) {
-      background-color: #ffffff;
-      transform: scaleX(1.2);
+      background-color: #ffffff; /* highlight ver edge on hover if its still available*/
+      transform: scaleX(1.2); /* this widens the ver edge for hover feedback */
     }
 
     .taken {
@@ -145,6 +150,7 @@
       background-color: #6649f5;
     }
 
+    /* this makes it so that the square is claimed when the surrounding edges are filled */
     .box {
       width: 64px;
       height: 64px;
@@ -242,13 +248,14 @@
     let player1Name = "Player 1";
     let player2Name = "Player 2";
 
-    const boardElement = document.getElementById("board");
-    const statusElement = document.getElementById("status");
-    const p1ScoreElement = document.getElementById("p1-score");
-    const p2ScoreElement = document.getElementById("p2-score");
-    const p1LabelElement = document.getElementById("p1-label");
-    const p2LabelElement = document.getElementById("p2-label");
-    const resetBtn = document.getElementById("reset-btn");
+    // cached document object model (DOM) for the HUD, board, and controls
+    const boardElement = document.getElementById("board"); // where the game board grids rendered
+    const statusElement = document.getElementById("status"); // banner that shows the current turn, bonus turn or winner
+    const p1ScoreElement = document.getElementById("p1-score"); // shows player 1 score
+    const p2ScoreElement = document.getElementById("p2-score"); // shows player 2 score
+    const p1LabelElement = document.getElementById("p1-label"); // player 1 name label on scoreboard
+    const p2LabelElement = document.getElementById("p2-label"); // player 2 name label on scoreboard
+    const resetBtn = document.getElementById("reset-btn"); // resets the game when clicked
 
     function getPlayerLabel(playerNum) {
       return playerNum === 1 ? `${player1Name} (Red)` : `${player2Name} (Blue)`;
@@ -271,6 +278,7 @@
       renderBoard();
     }
 
+    // resets everything for a fresh blank start
     function initGame() {
       hLines = Array.from({ length: ROWS + 1 }, () => Array(COLS).fill(0));
       vLines = Array.from({ length: ROWS }, () => Array(COLS + 1).fill(0));
@@ -285,6 +293,7 @@
       renderBoard();
     }
 
+    // syncs the status banner text and  both player's score counters!
     function updateHUD(message) {
       currentMessage = message;
       statusElement.textContent = message;
@@ -303,6 +312,7 @@
           dot.classList.add("dot");
           dotRow.appendChild(dot);
 
+          // this is the horizontal edge that sits to the right of each dot besides the last colimn
           if (c < COLS) {
             const hEdge = document.createElement("div");
             hEdge.classList.add("h-edge");
@@ -316,6 +326,7 @@
 
         boardElement.appendChild(dotRow);
 
+        // this makes the row of vertical edges & boxes below each dot row... except for after the bottom row
         if (r < ROWS) {
           const boxRow = document.createElement("div");
           boxRow.classList.add("board-row");
@@ -383,6 +394,7 @@
 
       renderBoard();
 
+      // this checks if all the boxes have been claimed or not
       const totalBoxes = ROWS * COLS;
       if (scores[1] + scores[2] === totalBoxes) {
         gameOver = true;
@@ -396,6 +408,7 @@
         return;
       }
 
+      // if during the players turn they complete at least one box they get to go again
       if (newlyCompleted > 0) {
         updateHUD(`${getPlayerLabel(currentPlayer)} completed a box — go again!`);
       } else {
